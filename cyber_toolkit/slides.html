@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Toolkit - Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', monospace;
+            background: #02040a;
+            color: #e0e0e0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: linear-gradient(135deg, #050a14 0%, #0a1520 100%);
+            border: 3px solid #00ffff;
+            border-radius: 8px;
+            padding: 60px;
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            display: block;
+        }
+
+        .slide h1 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 3.5rem;
+            color: #00ffff;
+            text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 0.1em;
+        }
+
+        .slide h2 {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 2.5rem;
+            color: #39ff14;
+            text-shadow: 0 0 15px #39ff14;
+            margin-bottom: 40px;
+            text-align: center;
+            border-bottom: 2px solid #39ff14;
+            padding-bottom: 15px;
+        }
+
+        .slide h3 {
+            font-size: 1.8rem;
+            color: #b026ff;
+            text-shadow: 0 0 10px #b026ff;
+            margin: 30px 0 20px 0;
+        }
+
+        .slide ul, .slide ol {
+            margin: 20px 0 20px 40px;
+            line-height: 2;
+        }
+
+        .slide li {
+            margin: 10px 0;
+            font-size: 1.2rem;
+            color: #e0e0e0;
+        }
+
+        .slide li::marker {
+            color: #00ffff;
+        }
+
+        .team-info {
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #00ffff;
+            border-radius: 8px;
+        }
+
+        .team-info h3 {
+            color: #00ffff;
+            margin-bottom: 20px;
+        }
+
+        .team-info p {
+            font-size: 1.3rem;
+            margin: 10px 0;
+            color: #e0e0e0;
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .module-box {
+            background: rgba(0, 255, 255, 0.1);
+            border: 2px solid #00ffff;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .module-box:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+            transform: translateY(-5px);
+        }
+
+        .module-box h4 {
+            color: #39ff14;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .arrow {
+            text-align: center;
+            font-size: 2rem;
+            color: #b026ff;
+            margin: 20px 0;
+        }
+
+        .demo-step {
+            background: rgba(57, 255, 20, 0.1);
+            border-left: 4px solid #39ff14;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .demo-step h4 {
+            color: #39ff14;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .demo-step p {
+            color: #a0a0a0;
+            font-size: 1rem;
+            margin: 5px 0;
+        }
+
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #00ffff 0%, #b026ff 100%);
+            border: none;
+            border-radius: 4px;
+            color: #02040a;
+            font-family: 'Arial Black', sans-serif;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.8);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 10px;
+            right: 20px;
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            z-index: 1000;
+        }
+
+        .slide-number {
+            position: fixed;
+            bottom: 10px;
+            left: 20px;
+            font-size: 0.9rem;
+            color: #a0a0a0;
+            z-index: 1000;
+        }
+
+        .highlight {
+            color: #39ff14;
+            font-weight: bold;
+        }
+
+        .warning {
+            background: rgba(255, 68, 68, 0.1);
+            border-left: 4px solid #ff4444;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+
+        .warning strong {
+            color: #ff4444;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .slide {
+                display: block !important;
+                page-break-after: always;
+                width: 100%;
+                height: auto;
+                min-height: 100vh;
+                border: 2px solid #000;
+                box-shadow: none;
+                background: white;
+                color: black;
+            }
+
+            .nav-buttons, .footer, .slide-number {
+                display: none;
+            }
+
+            @page {
+                size: landscape;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>Hybrid Hacking Toolkit</h1>
+            <h1 style="font-size: 2.5rem; color: #39ff14; margin-top: -20px;">Cyber Toolkit</h1>
+            <div class="team-info">
+                <h3>Team Information</h3>
+                <p><strong>Team:</strong> CyberGuard</p>
+                <p><strong>Members:</strong></p>
+                <p>Ali Raza | BSFT07-020</p>
+                <p>Fatima Noor | BSFT07-040</p>
+                <p>Ahmed Khan | BSFT07-008</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Project Summary -->
+        <div class="slide">
+            <h2>Project Summary</h2>
+            <h3>Goals</h3>
+            <ul>
+                <li>Develop a comprehensive cybersecurity toolkit with multiple testing modules</li>
+                <li>Implement safe, ethical testing practices with identity/consent verification</li>
+                <li>Provide centralized logging and automated report generation</li>
+                <li>Ensure all tools operate within approved lab environments only</li>
+            </ul>
+            <h3>Deadline</h3>
+            <ul>
+                <li>Project completion and demonstration</li>
+            </ul>
+            <h3>Deliverables</h3>
+            <ul>
+                <li>Port Scanner module with banner grabbing</li>
+                <li>Password Assessment module with policy checking</li>
+                <li>DOS/Load Tester with auto-throttling</li>
+                <li>Web Footprint (directory & subdomain discovery)</li>
+                <li>Packet Capture module with analysis</li>
+                <li>Automated Report Generator (JSON, DOCX, PDF)</li>
+                <li>Identity & Consent verification system</li>
+                <li>Centralized logging with SHA-256 integrity</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Architecture & Modules -->
+        <div class="slide">
+            <h2>Architecture & Modules</h2>
+            <div class="module-grid">
+                <div class="module-box">
+                    <h4>🔍 Port Scanner</h4>
+                    <p>TCP port scanning<br>Banner grabbing<br>Async concurrent</p>
+                </div>
+                <div class="module-box">
+                    <h4>🔐 Password Test</h4>
+                    <p>Policy checking<br>Entropy calculation<br>Leak checking</p>
+                </div>
+                <div class="module-box">
+                    <h4>💥 Stress Test</h4>
+                    <p>Load testing<br>Auto-throttling<br>Latency analysis</p>
+                </div>
+                <div class="arrow">↓</div>
+                <div class="arrow">↓</div>
+                <div class="arrow">↓</div>
+                <div class="module-box">
+                    <h4>🌐 Web Footprint</h4>
+                    <p>Directory probing<br>Subdomain discovery<br>Rate-limited</p>
+                </div>
+                <div class="module-box">
+                    <h4>📡 Packet Capture</h4>
+                    <p>Traffic capture<br>Protocol analysis<br>PCAP export</p>
+                </div>
+                <div class="module-box">
+                    <h4>📊 Report Gen</h4>
+                    <p>JSON/DOCX/PDF<br>Auto-collection<br>SHA-256 integrity</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px; padding: 20px; background: rgba(176, 38, 255, 0.1); border: 2px solid #b026ff; border-radius: 8px;">
+                <h3 style="color: #b026ff; margin-bottom: 15px;">Data Flow</h3>
+                <p style="font-size: 1.1rem;">Identity Check → Module Execution → Output Generation → Logging → Report Compilation</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Live Demo Steps -->
+        <div class="slide">
+            <h2>Live Demo Steps</h2>
+            
+            <div class="demo-step">
+                <h4>1. Identity & Consent Verification</h4>
+                <p><strong>Action:</strong> Navigate to dashboard, verify identity.txt and consent.txt</p>
+                <p><strong>Expected Output:</strong> Identity check passes, logs created in logs/actions_&lt;REG&gt;.log</p>
+            </div>
+
+            <div class="demo-step">
+                <h4>2. Port Scanner</h4>
+                <p><strong>Action:</strong> Run port scan on approved target (127.0.0.1:5000)</p>
+                <p><strong>Expected Output:</strong> JSON + HTML report showing open ports, banners, latencies</p>
+            </div>
+
+            <div class="demo-step">
+                <h4>3. Password Assessment</h4>
+                <p><strong>Action:</strong> Test password strength and policy compliance</p>
+                <p><strong>Expected Output:</strong> JSON report with entropy, policy scores, leak status (masked passwords)</p>
+            </div>
+
+            <div class="demo-step">
+                <h4>4. Load/Stress Test</h4>
+                <p><strong>Action:</strong> Run controlled load test with auto-throttling</p>
+                <p><strong>Expected Output:</strong> JSON + PNG latency plot, summary stats, throttle events</p>
+            </div>
+
+            <div class="demo-step">
+                <h4>5. Packet Capture</h4>
+                <p><strong>Action:</strong> Capture packets on loopback interface</p>
+                <p><strong>Expected Output:</strong> PCAP file + JSON summary with protocol breakdown, top IPs</p>
+            </div>
+
+            <div class="demo-step">
+                <h4>6. Generate Report</h4>
+                <p><strong>Action:</strong> Create comprehensive report from all outputs</p>
+                <p><strong>Expected Output:</strong> JSON, DOCX, and PDF reports with all findings, SHA-256 digests</p>
+            </div>
+        </div>
+
+        <!-- Slide 5: Q&A & Notes -->
+        <div class="slide">
+            <h2>Q&A & Notes</h2>
+            
+            <h3>Safety Reminders</h3>
+            <div class="warning">
+                <p><strong>⚠️ Important:</strong></p>
+                <ul>
+                    <li>All tools require identity.txt and consent.txt verification</li>
+                    <li>Only approved targets from consent.txt are allowed</li>
+                    <li>Rate limiting and concurrency limits enforced</li>
+                    <li>No external network access without explicit consent</li>
+                    <li>All actions are logged with SHA-256 integrity verification</li>
+                </ul>
+            </div>
+
+            <h3>Logs Location</h3>
+            <ul>
+                <li><span class="highlight">logs/actions_&lt;REG&gt;.log</span> - Append-only action logs</li>
+                <li><span class="highlight">logs/actions_&lt;REG&gt;.log.sha256</span> - Integrity verification files</li>
+                <li>Logs include timestamps, actions, and module execution details</li>
+            </ul>
+
+            <h3>Grading Validation</h3>
+            <ul>
+                <li>Verify identity.txt and consent.txt structure and content</li>
+                <li>Check logs/ directory for action logs with proper SHA-256 files</li>
+                <li>Review outputs/ directory for generated JSON, HTML, PCAP, PNG files</li>
+                <li>Validate report generation (JSON, DOCX, PDF) with SHA-256 digests</li>
+                <li>Test each module's dry-run and real execution modes</li>
+                <li>Verify all safety constraints are enforced (limits, approvals, etc.)</li>
+            </ul>
+
+            <h3>Technical Stack</h3>
+            <ul>
+                <li>Backend: Python 3 + Flask</li>
+                <li>Async: asyncio + aiohttp</li>
+                <li>Visualization: matplotlib, reportlab</li>
+                <li>Documentation: python-docx</li>
+                <li>Network: scapy (packet capture)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← Prev</button>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <div class="slide-number">
+        <span id="slideNum">1</span> / 5
+    </div>
+
+    <div class="footer">
+        <span id="timestamp"></span>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        // Initialize timestamp
+        document.getElementById('timestamp').textContent = new Date().toISOString();
+
+        function showSlide(n) {
+            if (n >= totalSlides) {
+                currentSlide = 0;
+            } else if (n < 0) {
+                currentSlide = totalSlides - 1;
+            } else {
+                currentSlide = n;
+            }
+
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+
+            // Update slide number
+            document.getElementById('slideNum').textContent = currentSlide + 1;
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight') {
+                changeSlide(1);
+            }
+        });
+
+        // Initialize
+        showSlide(0);
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Tools - Cyber Toolkit{% endblock %}
+
+{% block content %}
+<section class="module-container">
+    <h2 class="page-title">Tools Overview</h2>
+    <div class="module-content">
+        <p class="tools-intro">Select a tool from the grid below to begin your cybersecurity assessment.</p>
+        
+        <div class="tools-grid">
+            <!-- Port Scanner Card -->
+            <div class="tool-card">
+                <div class="tool-icon">🔍</div>
+                <h3 class="tool-name">Port Scanner</h3>
+                <p class="tool-description">Scan target hosts for open ports and grab service banners. Identify exposed services and potential entry points.</p>
+                <a href="{{ url_for('scan') }}" class="tool-button">Open Tool</a>
+            </div>
+            
+            <!-- Password Strength Tester Card -->
+            <div class="tool-card">
+                <div class="tool-icon">🔐</div>
+                <h3 class="tool-name">Password Strength Tester</h3>
+                <p class="tool-description">Assess password strength using entropy analysis, policy checks, and offline hash simulation against leaked databases.</p>
+                <a href="{{ url_for('auth_test') }}" class="tool-button">Open Tool</a>
+            </div>
+            
+            <!-- DOS / Load Tester Card -->
+            <div class="tool-card">
+                <div class="tool-icon">⚡</div>
+                <h3 class="tool-name">DOS / Load Tester</h3>
+                <p class="tool-description">Perform ethical load testing with auto-throttling. Measure response times, status codes, and server resilience.</p>
+                <a href="{{ url_for('stress') }}" class="tool-button">Open Tool</a>
+            </div>
+            
+            <!-- Web Discovery Card -->
+            <div class="tool-card">
+                <div class="tool-icon">🌐</div>
+                <h3 class="tool-name">Web Discovery</h3>
+                <p class="tool-description">Probe directories and subdomains safely. Discover hidden endpoints and exposed resources with rate-limited scanning.</p>
+                <a href="{{ url_for('footprint') }}" class="tool-button">Open Tool</a>
+            </div>
+            
+            <!-- Packet Capture Card -->
+            <div class="tool-card">
+                <div class="tool-icon">📡</div>
+                <h3 class="tool-name">Packet Capture</h3>
+                <p class="tool-description">Capture and analyze network traffic. Generate PCAP files with protocol statistics and IP analysis.</p>
+                <a href="{{ url_for('pcap') }}" class="tool-button">Open Tool</a>
+            </div>
+            
+            <!-- Reporting + Logs Card -->
+            <div class="tool-card">
+                <div class="tool-icon">📊</div>
+                <h3 class="tool-name">Reporting + Logs</h3>
+                <p class="tool-description">Generate comprehensive reports in JSON, DOCX, and PDF formats. Collect all outputs with integrity verification.</p>
+                <a href="{{ url_for('report') }}" class="tool-button">Open Tool</a>
+            </div>
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="back-button">← Back to Main Dashboard</a>
+    </div>
+</section>
+{% endblock %}
+

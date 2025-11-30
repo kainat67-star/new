@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Report - Cyber Toolkit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">CYBER TOOLKIT</h1>
+            <div class="scanning-line"></div>
+        </div>
+    </header>
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <nav class="side-nav" id="sideNav">
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{{ url_for('index') }}" class="nav-link">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="{{ url_for('tools') }}" class="nav-link">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-label">Tools</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('logs') }}" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">Logs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('settings') }}" class="nav-link">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('about') }}" class="nav-link">
+                    <span class="nav-icon">ℹ️</span>
+                    <span class="nav-label">About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        <section class="module-container">
+            <h2 class="module-title">Generate Report</h2>
+            
+            <div class="module-content">
+                <!-- Report Form -->
+                <div class="scan-form">
+                    <div class="form-group">
+                        <label for="regInput" class="form-label">Registration Number (optional):</label>
+                        <input 
+                            type="text" 
+                            id="regInput" 
+                            class="form-input" 
+                            placeholder="Leave empty to use primary registration"
+                        >
+                        <small class="form-hint">If left empty, will use the primary registration from identity.txt</small>
+                    </div>
+                    
+                    <button id="createReportBtn" class="scan-button">Create Report</button>
+                </div>
+                
+                <!-- Progress Area -->
+                <div id="progressArea" class="progress-area" style="display: none;">
+                    <div class="progress-text" id="progressText">Preparing report...</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div id="progressSteps" class="progress-steps">
+                        <div id="step1" class="progress-step">Collecting files...</div>
+                        <div id="step2" class="progress-step">Generating JSON...</div>
+                        <div id="step3" class="progress-step">Generating DOCX...</div>
+                        <div id="step4" class="progress-step">Generating PDF...</div>
+                    </div>
+                </div>
+                
+                <!-- Results Area -->
+                <div id="resultsArea" class="results-area" style="display: none;">
+                    <h3 class="results-title">Report Generated Successfully</h3>
+                    <div id="resultsSummary" class="results-summary"></div>
+                    <div id="resultsLinks" class="results-links"></div>
+                    <div id="resultsPreview" class="results-preview" style="margin-top: 20px; padding: 15px; background: rgba(0, 255, 255, 0.05); border: 1px solid var(--neon-cyan); border-radius: 4px;">
+                        <h4 style="color: var(--neon-cyan); margin-bottom: 10px;">Report Contents:</h4>
+                        <ul style="color: var(--text-secondary); line-height: 1.8;">
+                            <li>App Overview - Description of the Cyber Toolkit and available tools</li>
+                            <li>Identity and Consent - Team information and approved targets</li>
+                            <li>System Health Summary - CPU, Memory, and Uptime statistics</li>
+                            <li>Full Activity Timeline - Complete chronological log of all activities</li>
+                            <li>Detailed Tool Sections - Grouped activities by tool with inputs/outputs</li>
+                            <li>Final Summary - Total tools used, activity count, warnings, and failures</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- No Activities Message (only shown when explicitly needed) -->
+                <div id="noFilesMessage" class="no-files-message" style="display: none;">
+                    <p>No activities recorded. Please use some tools first to generate activity logs.</p>
+                </div>
+                
+                <a href="{{ url_for('tools') }}" class="btn neon-back">← Back to Tools</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

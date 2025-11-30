@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Assessment - Cyber Toolkit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">CYBER TOOLKIT</h1>
+            <div class="scanning-line"></div>
+        </div>
+    </header>
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <nav class="side-nav" id="sideNav">
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{{ url_for('index') }}" class="nav-link">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="{{ url_for('tools') }}" class="nav-link">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-label">Tools</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('logs') }}" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">Logs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('settings') }}" class="nav-link">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('about') }}" class="nav-link">
+                    <span class="nav-icon">ℹ️</span>
+                    <span class="nav-label">About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        <section class="module-container">
+            <h2 class="module-title">Password Assessment</h2>
+            
+            <div class="module-content">
+                <!-- Assessment Form -->
+                <div class="scan-form">
+                    <div class="form-group">
+                        <label for="passwordsInput" class="form-label">Passwords (one per line):</label>
+                        <textarea 
+                            id="passwordsInput" 
+                            class="form-textarea" 
+                            rows="10" 
+                            placeholder="Enter passwords, one per line:&#10;password123&#10;MyP@ssw0rd!&#10;weak"
+                        ></textarea>
+                        <small class="form-hint">Enter passwords to assess. Each password on a new line.</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="leakFileInput" class="form-label">Optional: Leaked Hashes File (SHA-256, one per line):</label>
+                        <input 
+                            type="file" 
+                            id="leakFileInput" 
+                            class="form-input" 
+                            accept=".txt"
+                        >
+                        <small class="form-hint">Upload a text file containing SHA-256 hashes (hex, one per line) to check against.</small>
+                    </div>
+                    
+                    <button id="startAuthTestBtn" class="scan-button">Start Assessment</button>
+                </div>
+                
+                <!-- Progress Area -->
+                <div id="progressArea" class="progress-area" style="display: none;">
+                    <div class="progress-text">Running password assessment...</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                
+                <!-- Results Area -->
+                <div id="resultsArea" class="results-area" style="display: none;">
+                    <h3 class="results-title">Assessment Results</h3>
+                    <div id="resultsSummary" class="results-summary"></div>
+                    <div id="resultsLinks" class="results-links"></div>
+                    <pre id="resultsJson" class="results-json"></pre>
+                </div>
+                
+                <a href="{{ url_for('tools') }}" class="btn neon-back">← Back to Tools</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

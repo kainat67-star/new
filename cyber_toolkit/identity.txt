@@ -1,0 +1,4 @@
+Team: John the Ripper
+Members:
+- Aliyan Ahmad | 22i-7479
+- Mustafa Shah | 22i-9843

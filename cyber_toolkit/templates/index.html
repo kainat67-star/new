@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Toolkit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">CYBER TOOLKIT</h1>
+            <div class="scanning-line"></div>
+        </div>
+    </header>
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <nav class="side-nav" id="sideNav">
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <a href="{{ url_for('index') }}" class="nav-link">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('tools') }}" class="nav-link">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-label">Tools</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('logs') }}" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">Logs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('settings') }}" class="nav-link">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('about') }}" class="nav-link">
+                    <span class="nav-icon">ℹ️</span>
+                    <span class="nav-label">About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        <!-- DASHBOARD GRID -->
+        <section class="dashboard-grid">
+            <a href="{{ url_for('scan') }}" class="hex-button" id="portScanner">
+                <div class="hex-content">
+                    <span class="hex-icon">🔍</span>
+                    <span class="hex-label">Port Scanner</span>
+                </div>
+            </a>
+            <a href="{{ url_for('auth_test') }}" class="hex-button" id="passwordTester">
+                <div class="hex-content">
+                    <span class="hex-icon">🔐</span>
+                    <span class="hex-label">Password Tester</span>
+                </div>
+            </a>
+            <a href="{{ url_for('stress') }}" class="hex-button" id="dosTester">
+                <div class="hex-content">
+                    <span class="hex-icon">💥</span>
+                    <span class="hex-label">DOS Tester</span>
+                </div>
+            </a>
+            <a href="{{ url_for('footprint') }}" class="hex-button" id="webFootprint">
+                <div class="hex-content">
+                    <span class="hex-icon">🌐</span>
+                    <span class="hex-label">Web Footprint</span>
+                </div>
+            </a>
+            <a href="{{ url_for('pcap') }}" class="hex-button" id="packetCapture">
+                <div class="hex-content">
+                    <span class="hex-icon">📡</span>
+                    <span class="hex-label">Packet Capture</span>
+                </div>
+            </a>
+            <a href="{{ url_for('report') }}" class="hex-button" id="reports">
+                <div class="hex-content">
+                    <span class="hex-icon">📊</span>
+                    <span class="hex-label">Reports</span>
+                </div>
+            </a>
+        </section>
+
+        <!-- DASHBOARD WIDGETS GRID -->
+        <section class="dashboard-widgets-grid">
+            <!-- SUMMARY COUNTS CARD -->
+            <div class="dashboard-card">
+                <h3 class="card-title">Summary Counts</h3>
+                <div class="counts-grid">
+                    <div class="count-item">
+                        <span class="count-number" id="scanCount">0</span>
+                        <span class="count-label">Scans</span>
+                    </div>
+                    <div class="count-item">
+                        <span class="count-number" id="authCount">0</span>
+                        <span class="count-label">Auth Tests</span>
+                    </div>
+                    <div class="count-item">
+                        <span class="count-number" id="stressCount">0</span>
+                        <span class="count-label">Load Tests</span>
+                    </div>
+                    <div class="count-item">
+                        <span class="count-number" id="footprintCount">0</span>
+                        <span class="count-label">Footprints</span>
+                    </div>
+                    <div class="count-item">
+                        <span class="count-number" id="pcapCount">0</span>
+                        <span class="count-label">Captures</span>
+                    </div>
+                    <div class="count-item">
+                        <span class="count-number" id="reportCount">0</span>
+                        <span class="count-label">Reports</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODULE ACTIVITY CARD -->
+            <div class="dashboard-card">
+                <h3 class="card-title">Module Activity</h3>
+                <div class="activity-grid">
+                    <div class="activity-item">
+                        <span class="activity-label">Port Scanner:</span>
+                        <span class="activity-value" id="lastScan">Never</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="activity-label">Password Test:</span>
+                        <span class="activity-value" id="lastAuth">Never</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="activity-label">Load Test:</span>
+                        <span class="activity-value" id="lastStress">Never</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="activity-label">Web Footprint:</span>
+                        <span class="activity-value" id="lastFootprint">Never</span>
+                    </div>
+                    <div class="activity-item">
+                        <span class="activity-label">Packet Capture:</span>
+                        <span class="activity-value" id="lastPcap">Never</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SERVER STATUS CARD -->
+            <div class="dashboard-card">
+                <h3 class="card-title">Server Status</h3>
+                <div class="status-indicator" id="serverStatus">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">Checking...</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER ACTION BAR -->
+    <footer class="footer-bar">
+        <div class="footer-icons">
+            <button class="footer-icon-btn" id="searchBtn" title="Search">
+                <span>🔍</span>
+            </button>
+            <button class="footer-icon-btn" id="historyBtn" title="History">
+                <span>📜</span>
+            </button>
+            <button class="footer-icon-btn" id="profileBtn" title="Profile">
+                <span>👤</span>
+            </button>
+        </div>
+        <button class="fab" id="quickScanBtn">
+            <span class="fab-icon">⚡</span>
+            <span class="fab-label">Quick Scan</span>
+        </button>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+    // Load dashboard stats on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadDashboardStats();
+    });
+
+    async function loadDashboardStats() {
+        try {
+            const response = await fetch('/api/dashboard_stats');
+            const data = await response.json();
+            
+            if (data.ok) {
+                // Update server status
+                const statusDot = document.getElementById('statusDot');
+                const statusText = document.getElementById('statusText');
+                if (statusDot && statusText) {
+                    if (data.server_status === 'running') {
+                        statusDot.className = 'status-dot status-online';
+                        statusText.textContent = 'Online';
+                    } else {
+                        statusDot.className = 'status-dot status-offline';
+                        statusText.textContent = 'Offline';
+                    }
+                }
+                
+                // Update last timestamps
+                const timestamps = data.last_timestamps || {};
+                const elements = {
+                    'lastScan': timestamps.scan,
+                    'lastAuth': timestamps.auth_test,
+                    'lastStress': timestamps.stress,
+                    'lastFootprint': timestamps.footprint,
+                    'lastPcap': timestamps.pcap
+                };
+                
+                for (const [id, value] of Object.entries(elements)) {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = formatTimestamp(value);
+                }
+                
+                // Update counts
+                const counts = data.counts || {};
+                const countElements = {
+                    'scanCount': counts.scans || 0,
+                    'authCount': counts.auth_tests || 0,
+                    'stressCount': counts.stress_tests || 0,
+                    'footprintCount': counts.footprints || 0,
+                    'pcapCount': counts.pcap_captures || 0,
+                    'reportCount': counts.reports || 0
+                };
+                
+                for (const [id, value] of Object.entries(countElements)) {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = value;
+                }
+            }
+        } catch (error) {
+            console.error('Error loading dashboard stats:', error);
+        }
+    }
+
+    function formatTimestamp(ts) {
+        if (!ts) return 'Never';
+        try {
+            const date = new Date(ts);
+            return date.toLocaleString();
+        } catch {
+            return 'Invalid';
+        }
+    }
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Logs - Cyber Toolkit{% endblock %}
+
+{% block content %}
+<section class="module-container">
+    <h2 class="page-title">System Logs</h2>
+    <div class="module-content">
+        <div id="loadingIndicator" class="loading-indicator">
+            <p>Loading logs...</p>
+        </div>
+        
+        <div id="logsContent" style="display: none;">
+            <div id="logsList" class="logs-list"></div>
+        </div>
+        
+        <!-- Log Viewer Modal -->
+        <div id="logModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Log Viewer</h3>
+                    <span class="modal-close" onclick="closeLogModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <pre id="modalLogContent" class="log-content"></pre>
+                </div>
+            </div>
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="back-button">← Back to Dashboard</a>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadLogsList();
+});
+
+async function loadLogsList() {
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const logsContent = document.getElementById('logsContent');
+    const logsList = document.getElementById('logsList');
+    
+    try {
+        const response = await fetch('/api/logs_list');
+        const data = await response.json();
+        
+        if (data.ok && data.logs) {
+            if (data.logs.length === 0) {
+                logsList.innerHTML = '<p style="color: var(--text-secondary);">No log files found.</p>';
+            } else {
+                logsList.innerHTML = data.logs.map(log => `
+                    <div class="log-item">
+                        <div class="log-header">
+                            <h4 class="log-filename">${log.filename}</h4>
+                            <span class="log-reg">Reg: ${log.reg}</span>
+                        </div>
+                        <div class="log-meta">
+                            <span>Modified: ${formatTimestamp(log.modified)}</span>
+                            <span>Size: ${formatBytes(log.size_bytes)}</span>
+                        </div>
+                        <div class="log-preview">${escapeHtml(log.preview)}</div>
+                        <div class="log-actions">
+                            <button class="log-btn" onclick="viewLog('${log.filename}')">View Full Log</button>
+                            <a href="/logs/download/${log.filename}" class="log-btn" download>Download</a>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            loadingIndicator.style.display = 'none';
+            logsContent.style.display = 'block';
+        } else {
+            loadingIndicator.innerHTML = '<p style="color: var(--neon-pink);">Failed to load logs</p>';
+        }
+    } catch (error) {
+        loadingIndicator.innerHTML = '<p style="color: var(--neon-pink);">Error loading logs: ' + error.message + '</p>';
+    }
+}
+
+async function viewLog(filename) {
+    const modal = document.getElementById('logModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalContent = document.getElementById('modalLogContent');
+    
+    modalTitle.textContent = filename;
+    modalContent.textContent = 'Loading...';
+    modal.style.display = 'block';
+    
+    try {
+        const response = await fetch(`/api/logs/${filename}`);
+        const data = await response.json();
+        
+        if (data.ok) {
+            modalContent.textContent = data.content;
+        } else {
+            modalContent.textContent = 'Error: ' + (data.message || 'Failed to load log');
+        }
+    } catch (error) {
+        modalContent.textContent = 'Error: ' + error.message;
+    }
+}
+
+function closeLogModal() {
+    document.getElementById('logModal').style.display = 'none';
+}
+
+function formatTimestamp(ts) {
+    try {
+        const date = new Date(ts);
+        return date.toLocaleString();
+    } catch {
+        return ts;
+    }
+}
+
+function formatBytes(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('logModal');
+    if (event.target === modal) {
+        closeLogModal();
+    }
+}
+</script>
+{% endblock %}

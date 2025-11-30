@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}About - Cyber Toolkit{% endblock %}
+
+{% block content %}
+<section class="module-container">
+    <h2 class="page-title">About</h2>
+    <div class="module-content">
+        <div class="about-section">
+            <h3 class="section-title">Project Information</h3>
+            <div class="info-card">
+                <p><strong>Project Name:</strong> Hybrid Hacking Toolkit — Cyber Toolkit</p>
+                <p><strong>Version:</strong> v1.0</p>
+                <p><strong>Team:</strong> CyberGuard</p>
+                <p><strong>Members:</strong></p>
+                <ul class="member-list">
+                    <li>Ali Raza | BSFT07-020</li>
+                    <li>Fatima Noor | BSFT07-040</li>
+                    <li>Ahmed Khan | BSFT07-008</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h3 class="section-title">Project Goals</h3>
+            <div class="info-card">
+                <ul class="feature-list">
+                    <li>Develop a comprehensive cybersecurity toolkit with multiple testing modules</li>
+                    <li>Implement safe, ethical testing practices with identity/consent verification</li>
+                    <li>Provide centralized logging and automated report generation</li>
+                    <li>Ensure all tools operate within approved lab environments only</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h3 class="section-title">Features</h3>
+            <div class="info-card">
+                <ul class="feature-list">
+                    <li>Port Scanner with banner grabbing</li>
+                    <li>Password Assessment with policy checking</li>
+                    <li>DOS/Load Tester with auto-throttling</li>
+                    <li>Web Footprint (directory & subdomain discovery)</li>
+                    <li>Packet Capture with analysis</li>
+                    <li>Automated Report Generator (JSON, DOCX, PDF)</li>
+                    <li>Identity & Consent verification system</li>
+                    <li>Centralized logging with SHA-256 integrity</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h3 class="section-title">Technical Stack</h3>
+            <div class="info-card">
+                <ul class="feature-list">
+                    <li>Backend: Python 3 + Flask</li>
+                    <li>Async: asyncio + aiohttp</li>
+                    <li>Visualization: matplotlib, reportlab</li>
+                    <li>Documentation: python-docx</li>
+                    <li>Network: scapy (packet capture)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="about-section">
+            <h3 class="section-title">Contact</h3>
+            <div class="info-card">
+                <p>For questions, issues, or contributions, please contact the development team.</p>
+                <p><a href="#" class="contact-link" onclick="alert('GitHub repository coming soon!'); return false;">GitHub Repository</a></p>
+            </div>
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="back-button">← Back to Dashboard</a>
+    </div>
+</section>
+{% endblock %}

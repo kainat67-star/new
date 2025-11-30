@@ -1,0 +1,60 @@
+[2025-11-29 22:25:50] Identity and consent verified
+[2025-11-29 22:26:20] Identity and consent verified
+[2025-11-29 22:26:40] Identity and consent verified
+[2025-11-29 22:26:42] report generated: reports\report_22i-7479_20251129_222642.json, reports\report_22i-7479_20251129_222642.docx, reports\report_22i-7479_20251129_222642.pdf
+[2025-11-29 22:26:42] report requested: reg=22i-7479
+[2025-11-29 22:30:04] Identity and consent verified
+[2025-11-29 22:30:16] scan requested: 127.0.0.1 ports=[22, 80, 443, 5000, 8080, 1] dry_run=False
+[2025-11-29 22:31:41] Identity and consent verified
+[2025-11-29 22:31:44] report generated: reports\report_22i-7479_20251129_223144.json, reports\report_22i-7479_20251129_223144.docx, reports\report_22i-7479_20251129_223144.pdf
+[2025-11-29 22:31:44] report requested: reg=22i-7479
+[2025-11-29 22:35:10] Identity and consent verified
+[2025-11-29 22:35:16] Identity and consent verified
+[2025-11-29 22:47:39] Identity and consent verified
+[2025-11-29 22:47:44] report generated: reports\report_22i-7479_20251129_224743.json, reports\report_22i-7479_20251129_224743.docx, reports\report_22i-7479_20251129_224744.pdf
+[2025-11-29 22:47:44] report requested: reg=22i-7479
+[2025-11-29 22:47:56] Identity and consent verified
+[2025-11-29 22:48:00] scan requested: 127.0.0.1 ports=[22, 80, 443, 5000, 8080] dry_run=False
+[2025-11-29 22:48:07] Identity and consent verified
+[2025-11-29 22:48:13] auth_test run: 1 passwords, 1 weak, 0 in leak, dry_run=True
+[2025-11-29 22:48:20] Identity and consent verified
+[2025-11-29 22:48:26] stress run target=http://127.0.0.1:5000/ clients=50 requests_per_client=1 dry_run=False total=50 errors=0 avg_latency=543.86ms
+[2025-11-29 22:48:36] Identity and consent verified
+[2025-11-29 22:48:40] footprint run target=http://127.0.0.1:5000 dirs=7 subs=6 dry_run=False dir_found=0 sub_found=0
+[2025-11-29 22:48:45] Identity and consent verified
+[2025-11-29 22:48:52] Identity and consent verified
+[2025-11-29 22:48:55] report generated: reports\report_22i-7479_20251129_224855.json, reports\report_22i-7479_20251129_224855.docx, reports\report_22i-7479_20251129_224855.pdf
+[2025-11-29 22:48:56] report requested: reg=22i-7479
+[2025-11-29 22:49:45] Identity and consent verified
+[2025-11-29 23:00:22] Identity and consent verified
+[2025-11-29 23:00:25] scan requested: 127.0.0.1 ports=[22, 80, 443, 5000, 8080] dry_run=False
+[2025-11-29 23:01:56] scan requested: 127.0.0.1 ports=[22, 80, 443, 5000, 8080] dry_run=False
+[2025-11-29 23:06:24] Identity and consent verified
+[2025-11-29 23:06:29] scan requested: 127.0.0.1 ports=[22, 80, 443, 5000, 8080] dry_run=False
+[2025-11-29 23:09:06] scan requested: 127.0.0.1 ports=[22, 80, 443, 5000, 8080] dry_run=False
+[2025-11-29 23:09:32] Identity and consent verified
+[2025-11-29 23:09:36] Identity and consent verified
+[2025-11-29 23:10:09] Identity and consent verified
+[2025-11-29 23:10:13] scan requested: 127.0.0.1 ports=[22, 80, 443, 5000, 8080] dry_run=False
+[2025-11-29 23:11:10] Identity and consent verified
+[2025-11-29 23:11:30] auth_test run: 1 passwords, 1 weak, 0 in leak, dry_run=False
+[2025-11-29 23:13:03] Identity and consent verified
+[2025-11-29 23:13:09] Identity and consent verified
+[2025-11-29 23:13:14] pcap capture iface=lo count=200 timeout=10 dry_run=False packets=200
+[2025-11-29 23:14:37] Identity and consent verified
+[2025-11-29 23:21:10] Identity and consent verified
+[2025-11-29 23:21:15] Identity and consent verified
+[2025-11-29 23:21:24] Identity and consent verified
+[2025-11-29 23:21:35] stress run target=https://www.linkedin.com/feed/ clients=50 requests_per_client=1 dry_run=False total=50 errors=0 avg_latency=1728.22ms
+[2025-11-29 23:21:46] Identity and consent verified
+[2025-11-29 23:21:55] Identity and consent verified
+[2025-11-29 23:22:05] Identity and consent verified
+[2025-11-29 23:22:16] Identity and consent verified
+[2025-11-29 23:22:19] Identity and consent verified
+[2025-11-29 23:22:23] Identity and consent verified
+[2025-11-29 23:22:58] Identity and consent verified
+[2025-11-29 23:23:13] stress run target=https://www.linkedin.com/feed/ clients=50 requests_per_client=1 dry_run=False total=50 errors=0 avg_latency=1773.40ms
+[2025-11-29 23:23:50] Identity and consent verified
+[2025-11-29 23:23:59] auth_test run: 1 passwords, 1 weak, 0 in leak, dry_run=False
+[2025-11-29 23:25:10] Identity and consent verified
+[2025-11-29 23:25:18] footprint run target=https://www.linkedin.com/feed/ dirs=7 subs=6 dry_run=False dir_found=7 sub_found=0

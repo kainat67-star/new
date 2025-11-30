@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - Cyber Toolkit{% endblock %}
+
+{% block content %}
+<section class="module-container">
+    <h2 class="page-title">Settings</h2>
+    <div class="module-content">
+        <div id="loadingIndicator" class="loading-indicator">
+            <p>Loading settings...</p>
+        </div>
+        
+        <div id="settingsContent" style="display: none;">
+            <form id="settingsForm" class="settings-form">
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Enable Dry-Run Mode</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="dryRunEnabled">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </label>
+                    <p class="setting-description">When enabled, all tools will run in simulation mode without making actual network calls.</p>
+                </div>
+                
+                <div class="setting-item">
+                    <label class="setting-label">
+                        <span>Show Notifications</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notificationsEnabled">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </label>
+                    <p class="setting-description">Enable browser notifications for tool completion and errors.</p>
+                </div>
+                
+                <div class="setting-item">
+                    <label for="defaultTargetIp" class="setting-label">
+                        <span>Default Target IP</span>
+                    </label>
+                    <input type="text" id="defaultTargetIp" class="setting-input" placeholder="127.0.0.1">
+                    <p class="setting-description">Default target IP address to use in tool forms.</p>
+                </div>
+                
+                <button type="submit" class="save-button">Save Settings</button>
+                <div id="saveMessage" class="save-message"></div>
+            </form>
+        </div>
+        
+        <a href="{{ url_for('index') }}" class="back-button">← Back to Dashboard</a>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    loadSettings();
+    
+    document.getElementById('settingsForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        saveSettings();
+    });
+});
+
+async function loadSettings() {
+    const loadingIndicator = document.getElementById('loadingIndicator');
+    const settingsContent = document.getElementById('settingsContent');
+    
+    try {
+        const response = await fetch('/api/settings');
+        const data = await response.json();
+        
+        if (data.ok && data.settings) {
+            document.getElementById('dryRunEnabled').checked = data.settings.dry_run_enabled || false;
+            document.getElementById('notificationsEnabled').checked = data.settings.notifications_enabled !== false;
+            document.getElementById('defaultTargetIp').value = data.settings.default_target_ip || '127.0.0.1';
+            
+            loadingIndicator.style.display = 'none';
+            settingsContent.style.display = 'block';
+        } else {
+            loadingIndicator.innerHTML = '<p style="color: var(--neon-pink);">Failed to load settings</p>';
+        }
+    } catch (error) {
+        loadingIndicator.innerHTML = '<p style="color: var(--neon-pink);">Error loading settings: ' + error.message + '</p>';
+    }
+}
+
+async function saveSettings() {
+    const saveMessage = document.getElementById('saveMessage');
+    saveMessage.textContent = 'Saving...';
+    saveMessage.style.color = 'var(--neon-cyan)';
+    
+    try {
+        const settings = {
+            dry_run_enabled: document.getElementById('dryRunEnabled').checked,
+            notifications_enabled: document.getElementById('notificationsEnabled').checked,
+            default_target_ip: document.getElementById('defaultTargetIp').value
+        };
+        
+        const response = await fetch('/api/settings', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ settings: settings })
+        });
+        
+        const data = await response.json();
+        
+        if (data.ok) {
+            saveMessage.textContent = 'Settings saved successfully!';
+            saveMessage.style.color = 'var(--neon-lime)';
+            setTimeout(() => {
+                saveMessage.textContent = '';
+            }, 3000);
+        } else {
+            saveMessage.textContent = 'Error: ' + (data.message || 'Failed to save settings');
+            saveMessage.style.color = 'var(--neon-pink)';
+        }
+    } catch (error) {
+        saveMessage.textContent = 'Error: ' + error.message;
+        saveMessage.style.color = 'var(--neon-pink)';
+    }
+}
+</script>
+{% endblock %}

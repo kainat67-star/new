@@ -1,0 +1,49 @@
+ETHICAL SECURITY TESTING CONSENT FORM
+
+This consent form authorizes the use of the Cyber Toolkit for ethical security testing and penetration testing purposes on approved targets only.
+
+TEAM INFORMATION:
+Team Name: John the Ripper
+Team Members:
+- Aliyan Ahmad (22i-7479)
+- Mustafa Shah (22i-9843)
+
+AUTHORIZATION:
+I hereby grant explicit written consent for the above-named team to perform ethical security testing using the Cyber Toolkit application on the targets listed below. This testing is conducted for educational and security assessment purposes only.
+
+SCOPE OF TESTING:
+The authorized testing activities include:
+- Port scanning and service enumeration
+- Password strength assessment (offline analysis only)
+- Load testing with ethical throttling
+- Web directory and subdomain discovery
+- Network packet capture (loopback interfaces only)
+
+All testing will be conducted in accordance with ethical hacking principles and applicable laws and regulations.
+
+Approved Targets:
+- 127.0.0.1
+- 127.0.0.1:5000
+- localhost
+- localhost:5000
+
+RESTRICTIONS:
+- Testing is limited to the approved targets listed above
+- No unauthorized access or data modification is permitted
+- All activities will be logged and documented
+- Testing must comply with institutional policies and legal requirements
+
+APPROVAL:
+Approved By: Dr. Usama Arshad
+Date: 2025-11-29
+Institution: FAST National University of Computer & Emerging Sciences
+
+ACKNOWLEDGMENT:
+By signing this consent form, I acknowledge that:
+1. I have the authority to grant consent for testing on the listed targets
+2. The testing team has been briefed on ethical testing practices
+3. All testing activities will be logged and may be reviewed
+4. This consent is valid only for the specified targets and date range
+
+CONSENT VALIDITY:
+This consent is valid from 2025-11-29 until revoked in writing.

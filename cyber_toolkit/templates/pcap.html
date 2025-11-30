@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packet Capture - Cyber Toolkit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="header-title">CYBER TOOLKIT</h1>
+            <div class="scanning-line"></div>
+        </div>
+    </header>
+
+    <!-- SIDE NAVIGATION DRAWER -->
+    <nav class="side-nav" id="sideNav">
+        <div class="nav-toggle" id="navToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="{{ url_for('index') }}" class="nav-link">
+                    <span class="nav-icon">⚡</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-item active">
+                <a href="{{ url_for('tools') }}" class="nav-link">
+                    <span class="nav-icon">🔧</span>
+                    <span class="nav-label">Tools</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('logs') }}" class="nav-link">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-label">Logs</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('settings') }}" class="nav-link">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="{{ url_for('about') }}" class="nav-link">
+                    <span class="nav-icon">ℹ️</span>
+                    <span class="nav-label">About</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+        <section class="module-container">
+            <h2 class="module-title">Packet Capture</h2>
+            
+            <div class="module-content">
+                <!-- Capture Form -->
+                <div class="scan-form">
+                    <div class="form-group">
+                        <label for="interfaceInput" class="form-label">Interface:</label>
+                        <input 
+                            type="text" 
+                            id="interfaceInput" 
+                            class="form-input" 
+                            value="lo" 
+                            placeholder="lo (loopback)"
+                        >
+                        <small class="form-hint">Leave empty for default interface (loopback on Linux, default on Windows)</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="countInput" class="form-label">Packet Count (max 2000):</label>
+                        <input 
+                            type="number" 
+                            id="countInput" 
+                            class="form-input" 
+                            value="200" 
+                            min="1" 
+                            max="2000"
+                        >
+                        <small class="form-hint">Maximum number of packets to capture</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timeoutInput" class="form-label">Timeout (seconds, max 300):</label>
+                        <input 
+                            type="number" 
+                            id="timeoutInput" 
+                            class="form-input" 
+                            value="10" 
+                            min="1" 
+                            max="300"
+                        >
+                        <small class="form-hint">Capture timeout in seconds</small>
+                    </div>
+                    
+                    <button id="startPcapBtn" class="scan-button">Start Capture</button>
+                </div>
+                
+                <!-- Progress Area -->
+                <div id="progressArea" class="progress-area" style="display: none;">
+                    <div class="progress-text">Capturing packets...</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <div id="progressLog" class="progress-log">
+                        <div style="color: var(--neon-lime);">Initializing capture...</div>
+                    </div>
+                </div>
+                
+                <!-- Results Area -->
+                <div id="resultsArea" class="results-area" style="display: none;">
+                    <h3 class="results-title">Capture Results</h3>
+                    <div id="resultsSummary" class="results-summary"></div>
+                    <div id="resultsLinks" class="results-links"></div>
+                    <pre id="resultsJson" class="results-json"></pre>
+                </div>
+                
+                <a href="{{ url_for('tools') }}" class="btn neon-back">← Back to Tools</a>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
